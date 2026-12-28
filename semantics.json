@@ -24,8 +24,8 @@
         "placeholder": "https://foo.bar/yada.png",
         "optional": true,
         "regexp": {
-          "pattern": "^(https?:\\/\\/)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{1,5})?.*\\.(gif|jpg|jpeg|png|webp|svg)(\\?[\\S]*)?(#[\\S]*)?$",
-          "modifiers": "gi",
+          "pattern": "^(https?://)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{1,5})?.*\\.(gif|jpg|jpeg|png|webp|svg)(\\?[\\S]*)?(#[\\S]*)?$",
+          "modifiers": "i",
           "message": "The URL seems to be invalid or does not point to an image."
         }
       },
@@ -66,9 +66,9 @@
         "placeholder": "https://foo.bar/yada.mp3",
         "optional": true,
         "regexp": {
-          "pattern": "^(https?:\\/\\/)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{1,5})?.*\\.(gif|jpg|jpeg|png|webp|svg)(\\?[\\S]*)?(#[\\S]*)?$",
-          "modifiers": "gi",
-          "message": "The URL seems to be invalid or does not point to an image."
+          "pattern": "^(https?://)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{1,5})?.*\\.(mp3|m4a|wav|ogg|oga|ogv)(\\?[\\S]*)?(#[\\S]*)?$",
+          "modifiers": "i",
+          "message": "The URL seems to be invalid or does not point to an audio file."
         }
       },
       {
@@ -104,8 +104,8 @@
         "placeholder": "https://foo.bar/yada.mp4",
         "optional": true,
         "regexp":           {
-          "pattern": "^(https?:\\/\\/)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{1,5})?(\\/[^\\s]*)?(\\?[\\S]*)?(#[\\S]*)?$",
-          "modifiers": "g",
+          "pattern": "^(https?://)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{1,5})?(/[^\\s]*)?(\\?[\\S]*)?(#[\\S]*)?$",
+          "modifiers": "",
           "message": "The URL seems to be invalid."
         }
       }

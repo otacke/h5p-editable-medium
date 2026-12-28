@@ -48,9 +48,13 @@ export default class Exercise {
       }
 
       if (this.params.viewFields.sourceURL) {
-        let extension = this.params.viewFields.sourceURL.split('.').pop();
+        // Ignore query and hash, they are not part of the file extension
+        let extension = this.params.viewFields.sourceURL.split(/[?#]/)[0].split('.').pop().toLowerCase();
         if (extension === 'mp3') {
           extension = 'mpeg';
+        }
+        else if (extension === 'm4a') {
+          extension = 'mp4';
         }
         else if (extension === 'ogv' || extension === 'oga') {
           extension = 'ogg';
