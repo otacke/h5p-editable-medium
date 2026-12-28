@@ -210,7 +210,7 @@ export default class OverlayDialog {
    * @param {string} text Headline text to set.
    */
   setTitle(text) {
-    text = Util.purifyHTML(text);
+    text = Util.toPlainText(text);
 
     this.headlineText.innerText = text;
     this.dom.setAttribute('aria-label', text);

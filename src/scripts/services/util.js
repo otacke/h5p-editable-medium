@@ -1,5 +1,3 @@
-import { decode } from 'he';
-
 /** Class for utility functions */
 export default class Util {
   /**
@@ -99,24 +97,6 @@ export default class Util {
   }
 
   /**
-   * HTML decode and strip HTML.
-   * @param {string|object} html html.
-   * @returns {string} html value.
-   */
-  static purifyHTML(html) {
-    if (typeof html !== 'string') {
-      return '';
-    }
-
-    let text = decode(html);
-    const div = document.createElement('div');
-    div.innerHTML = text;
-    text = div.textContent || div.innerText || '';
-
-    return text;
-  }
-
-  /**
    * Call callback function once dom element gets visible in viewport.
    * @async
    * @param {HTMLElement} dom DOM element to wait for.
@@ -211,5 +191,29 @@ export default class Util {
     });
 
     return result;
+  }
+
+  /**
+   * Decode HTML entities and strip HTML tags until none are left, so the result is safe as text and as HTML.
+   * @param {string} input Text, may contain HTML and HTML entities.
+   * @returns {string} Plain text.
+   */
+  static toPlainText(input) {
+    if (typeof input !== 'string') {
+      return '';
+    }
+
+    // Template content is inert, so no scripts or event handlers will run while parsing
+    const template = document.createElement('template');
+
+    let text = input;
+    let previousText;
+    do {
+      previousText = text;
+      template.innerHTML = previousText;
+      text = template.content.textContent;
+    } while (text !== previousText);
+
+    return text;
   }
 }
