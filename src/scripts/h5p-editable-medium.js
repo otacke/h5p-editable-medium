@@ -1,6 +1,7 @@
 import Util from '@services/util.js';
 import H5PUtil from '@services/h5p-util.js';
 import Dictionary from '@services/dictionary.js';
+import { sanitizePreviousState } from '@services/sanitize.js';
 import Exercise from '@components/exercise/exercise.js';
 import OverlayDialog from '@components/overlay-dialog/overlay-dialog.js';
 import QuestionTypeContract from '@mixins/question-type-contract.js';
@@ -10,6 +11,26 @@ import semantics from '@root/semantics.json';
 
 /** @constant {string} DEFAULT_LANGUAGE_TAG Default language tag used if not specified in metadata. */
 const DEFAULT_LANGUAGE_TAG = 'en';
+
+/** @constant {RegExp} UNSAFE_URL Matches characters that could break out of HTML. H5P core encodes ' as &#039;. */
+const UNSAFE_URL = /["<>]|&(quot|lt|gt|#(?!0?39;))/i;
+
+/**
+ * Sanitize source URL. H5P.Video parses it as HTML.
+ * @param {string} url Source URL, not trustworthy.
+ * @returns {string|undefined} Source URL, undefined if it could contain HTML.
+ */
+const sanitizeSourceURL = (url) => typeof url === 'string' && !UNSAFE_URL.test(url) ? url : undefined;
+
+/** @constant {object} PREVIOUS_STATE_SCHEMA Schema for sanitizing the previous state. */
+const PREVIOUS_STATE_SCHEMA = {
+  exercise: { instanceState: (state) => state }, // Subcontent is responsible for its own state
+  viewFields: {
+    Image: { sourceURL: sanitizeSourceURL, sizingMode: 'string' },
+    Audio: { sourceURL: sanitizeSourceURL, playerMode: 'string' },
+    Video: { sourceURL: sanitizeSourceURL },
+  },
+};
 
 export default class EditableMedium extends H5P.EventDispatcher {
   /**
@@ -51,7 +72,7 @@ export default class EditableMedium extends H5P.EventDispatcher {
     this.language = extras?.metadata?.language || extras?.metadata?.defaultLanguage || DEFAULT_LANGUAGE_TAG;
     this.languageTag = Util.formatLanguageCode(this.language);
 
-    this.previousState = this.extras.previousState || {};
+    this.previousState = sanitizePreviousState(this.extras.previousState, PREVIOUS_STATE_SCHEMA) ?? {};
 
     // Sync author values/user values
     if (this.previousState.viewFields) {
